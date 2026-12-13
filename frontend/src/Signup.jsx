@@ -1,18 +1,19 @@
-
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
 function Signup() {
-
     const navigate = useNavigate();
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [message, setMessage] = useState("");
+    const [loading, setLoading] = useState(false);
 
     const handleSignup = async (e) => {
         e.preventDefault();
+        setMessage("");
+        setLoading(true);
 
         try {
             const response = await fetch(
@@ -33,20 +34,27 @@ function Signup() {
             const data = await response.json();
 
             if (!response.ok) {
-                throw new Error(data.message);
+                const errorMessage =
+                    data.message ||
+                    data.msg ||
+                    data.error ||
+                    (response.status === 409 || response.status === 400
+                        ? "Email is already registered."
+                        : "Signup failed. Please try again.");
+
+                setMessage(errorMessage);
+                return;
             }
 
-            // Save token and user details
             localStorage.setItem("token", data.token);
             localStorage.setItem("user", JSON.stringify(data.user));
 
-            setMessage("Account created successfully!");
-
-            // Go to Upload Resume page
             navigate("/upload");
 
         } catch (error) {
-            setMessage(error.message);
+            setMessage("Unable to connect to server. Please try again.");
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -82,13 +90,17 @@ function Signup() {
                     required
                 />
 
-                <button type="submit">
-                    Sign Up
+                <button type="submit" disabled={loading}>
+                    {loading ? "Creating Account..." : "Sign Up"}
                 </button>
 
             </form>
 
-            {message && <p>{message}</p>}
+            {message && (
+                <p style={{ color: "red", marginTop: "12px" }}>
+                    {message}
+                </p>
+            )}
 
             <p style={{ marginTop: "20px" }}>
                 Already have an account?{" "}
