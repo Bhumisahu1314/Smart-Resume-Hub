@@ -1,3 +1,4 @@
+
 const express = require("express");
 const multer = require("multer");
 const path = require("path");
@@ -8,7 +9,8 @@ const verifyToken = require("../middleware/auth");
 
 const router = express.Router();
 
-const BACKEND_URL = process.env.BACKEND_URL || "http://localhost:5000";
+const BACKEND_URL =
+    process.env.BACKEND_URL || "https://smart-resume-hub.onrender.com";
 
 // PDF Upload Settings
 const upload = multer({
@@ -113,7 +115,9 @@ router.get("/view/:id", async (req, res) => {
         const resume = await Resume.findById(req.params.id);
 
         if (!resume || !resume.fileUrl) {
-            return res.status(404).send("Resume not found. Please upload the resume again.");
+            return res.status(404).send(
+                "Resume not found. Please upload the resume again."
+            );
         }
 
         resume.views += 1;
@@ -133,7 +137,9 @@ router.get("/download/:id", async (req, res) => {
         const resume = await Resume.findById(req.params.id);
 
         if (!resume || !resume.fileUrl) {
-            return res.status(404).send("Resume not found. Please upload the resume again.");
+            return res.status(404).send(
+                "Resume not found. Please upload the resume again."
+            );
         }
 
         resume.downloads += 1;
