@@ -10,6 +10,8 @@ function Dashboard() {
     const [message, setMessage] = useState("Loading...");
     const [selectedFiles, setSelectedFiles] = useState({});
 
+    const API_URL = "https://smart-resume-hub.onrender.com";
+
     useEffect(() => {
         fetchResumes();
     }, []);
@@ -19,7 +21,7 @@ function Dashboard() {
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/resume/my-resumes",
+                `${API_URL}/api/resume/my-resumes`,
                 {
                     headers: {
                         Authorization: `Bearer ${token}`
@@ -34,6 +36,7 @@ function Dashboard() {
             }
 
             setResumes(data.resumes);
+
             setMessage(
                 data.resumes.length === 0
                     ? "No resumes uploaded yet."
@@ -64,7 +67,7 @@ function Dashboard() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/resume/${id}`,
+                `${API_URL}/api/resume/${id}`,
                 {
                     method: "DELETE",
                     headers: {
@@ -103,7 +106,7 @@ function Dashboard() {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/resume/update/${id}`,
+                `${API_URL}/api/resume/update/${id}`,
                 {
                     method: "PUT",
                     headers: {
@@ -212,7 +215,7 @@ function Dashboard() {
                     </div>
 
                     <a
-                        href={`http://localhost:5000/api/resume/download/${resume._id}`}
+                        href={`${API_URL}/api/resume/download/${resume._id}`}
                         target="_blank"
                         rel="noopener noreferrer"
                     >

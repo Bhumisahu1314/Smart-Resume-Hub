@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import "./ResumeUpload.css";
 
@@ -29,7 +30,7 @@ function ResumeUpload() {
             setShareLink("");
 
             const response = await fetch(
-                "http://localhost:5000/api/resume/upload",
+                "https://smart-resume-hub.onrender.com/api/resume/upload",
                 {
                     method: "POST",
                     headers: {
