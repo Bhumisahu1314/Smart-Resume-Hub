@@ -1,0 +1,72 @@
+.upload-container {
+    max-width: 650px;
+    margin: auto;
+}
+
+.upload-container h2 {
+    font-size: 32px;
+    margin-bottom: 15px;
+    color: #172554;
+}
+
+.upload-description {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.upload-box {
+    background: #f5f7ff;
+    border: 2px dashed #6366f1;
+    border-radius: 15px;
+    padding: 40px 20px;
+}
+
+.upload-icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.upload-box h3 {
+    margin-bottom: 10px;
+}
+
+.upload-box p {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.upload-box input {
+    display: block;
+    margin: 20px auto;
+    max-width: 100%;
+}
+
+.selected-file {
+    font-weight: bold;
+    color: #172554 !important;
+}
+
+.upload-button {
+    background: #6366f1;
+    color: white;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.upload-button:hover {
+    background: #4f46e5;
+}
+
+.upload-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.upload-message {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #15803d !important;
+}

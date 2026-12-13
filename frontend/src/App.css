@@ -1,0 +1,553 @@
+/* ==============================
+   GLOBAL
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #DCE9DF;
+    color: #263238;
+}
+
+.app {
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+/* ==============================
+   NAVBAR
+============================== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background: #203A3A;
+    box-shadow: 0 4px 18px rgba(36, 55, 70, 0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar h2 a {
+    color: #F0F7F1;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.navbar h2 span {
+    color: #A4D0B8;
+}
+
+.navbar > div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #E2EBE7;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    color: #FFFFFF;
+    background: #416B62;
+}
+
+.navbar a.active {
+    color: #FFFFFF;
+    background: #527C78;
+}
+
+.navbar button {
+    padding: 10px 18px;
+    background: #A4C5B2;
+    color: #203A3A;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.navbar button:hover {
+    background: #C2DDCB;
+}
+
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero {
+    text-align: center;
+    padding: 125px 20px;
+    background:
+        radial-gradient(circle at 15% 20%, #D0E1D5, transparent 40%),
+        radial-gradient(circle at 85% 80%, #C5DAD5, transparent 40%),
+        #E8F0EA;
+}
+
+.tagline {
+    display: inline-block;
+    color: #416B62;
+    background: #D3E4DA;
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 60px;
+    line-height: 1.2;
+    color: #243746;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: #527C78;
+}
+
+.description {
+    margin: 25px auto;
+    color: #61736E;
+    max-width: 580px;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+
+/* ==============================
+   BUTTONS
+============================== */
+
+button,
+.main-btn {
+    padding: 14px 27px;
+    background: #527C78;
+    color: #F4F7F3;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover,
+.main-btn:hover {
+    background: #365F5B;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(54, 95, 91, 0.2);
+}
+
+.main-btn {
+    display: inline-block;
+    text-decoration: none;
+}
+
+
+/* ==============================
+   PAGE SECTIONS
+============================== */
+
+.upload-section {
+    padding: 85px 20px;
+    text-align: center;
+    background: #DCE8DF;
+}
+
+
+/* ==============================
+   FORMS
+============================== */
+
+.login-container,
+.signup-container,
+.upload-container {
+    max-width: 650px;
+    margin: 45px auto;
+    padding: 40px;
+    background: #F8FBF7;
+    border: 1px solid #B5CCBD;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(36, 55, 70, 0.10);
+}
+
+.login-container h2,
+.signup-container h2,
+.upload-container h2 {
+    font-size: 28px;
+    color: #243746;
+    margin-bottom: 20px;
+}
+
+.login-container form,
+.signup-container form,
+.upload-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.login-container input,
+.signup-container input,
+.upload-container input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #B5CCBD;
+    border-radius: 9px;
+    font-size: 15px;
+    outline: none;
+    background: #EAF1EB;
+    color: #263238;
+}
+
+.login-container input:focus,
+.signup-container input:focus,
+.upload-container input:focus {
+    border-color: #527C78;
+    box-shadow: 0 0 0 3px #D3E4DA;
+}
+
+
+/* ==============================
+   DASHBOARD
+============================== */
+
+.dashboard-container {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 40px;
+    background: #F8FBF7;
+    border: 1px solid #B5CCBD;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(36, 55, 70, 0.12);
+}
+
+.dashboard-container h2 {
+    font-size: 32px;
+    color: #1F3D3A;
+    margin-bottom: 10px;
+}
+
+.dashboard-container > p {
+    color: #61736E;
+}
+
+
+/* ==============================
+   SUMMARY CARDS
+============================== */
+
+.summary-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin: 30px 0;
+}
+
+.summary-card {
+    padding: 28px 18px;
+    text-align: center;
+    background: linear-gradient(135deg, #C7DFD0, #DCEBE0);
+    border: 1px solid #A6C7B4;
+    border-radius: 18px;
+    box-shadow: 0 7px 20px rgba(36, 55, 70, 0.09);
+    transition: 0.3s;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(36, 55, 70, 0.15);
+}
+
+.summary-card span {
+    font-size: 30px;
+}
+
+.summary-card h3 {
+    font-size: 32px;
+    color: #234E43;
+    margin: 12px 0 5px;
+}
+
+.summary-card p {
+    color: #405E55;
+    font-weight: 600;
+}
+
+
+/* ==============================
+   RESUME CARDS
+============================== */
+
+.resume-card {
+    display: block;
+    width: 100%;
+    margin: 25px auto;
+    padding: 30px;
+    text-align: left;
+    background: linear-gradient(135deg, #E4F0E6, #D2E5D9);
+    border: 1px solid #AFC9B8;
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(36, 55, 70, 0.10);
+    transition: 0.3s;
+}
+
+.resume-card:hover {
+    transform: translateY(-4px);
+}
+
+.resume-card h3 {
+    color: #285B50;
+    font-size: 21px;
+    margin-bottom: 13px;
+}
+
+.resume-card p {
+    color: #405E55;
+    margin-bottom: 13px;
+}
+
+.resume-card a {
+    color: #285B50;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.resume-card a:hover {
+    text-decoration: underline;
+}
+
+.resume-card button {
+    margin: 10px 8px 5px 0;
+    background: #3D7567;
+}
+
+.resume-card button:hover {
+    background: #285B50;
+}
+
+.resume-card a button {
+    background: #243746;
+}
+
+.resume-card a button:hover {
+    background: #365F5B;
+}
+
+.resume-card input {
+    display: block;
+    margin-top: 15px;
+    max-width: 100%;
+    padding: 10px;
+    background: #F4F7F3;
+    border: 1px solid #AFC9B8;
+    border-radius: 8px;
+}
+
+
+/* ==============================
+   RESUME ANALYTICS
+============================== */
+
+.resume-analytics {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.resume-analytics p {
+    flex: 1;
+    min-width: 180px;
+    padding: 22px;
+    background: #C7DFD0;
+    border: 1px solid #A6C7B4;
+    border-radius: 14px;
+    color: #234E43;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+/* ==============================
+   FEATURES
+============================== */
+
+.features {
+    padding: 90px 8%;
+    text-align: center;
+    background: #E8F0EA;
+}
+
+.features h2 {
+    font-size: 34px;
+    color: #243746;
+    margin-bottom: 42px;
+}
+
+.feature-list {
+    display: flex;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.feature-card {
+    background: #DCE8DF;
+    padding: 38px 25px;
+    width: 290px;
+    border-radius: 17px;
+    border: 1px solid #C8D9CE;
+    box-shadow: 0 6px 20px rgba(36, 55, 70, 0.07);
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(36, 55, 70, 0.12);
+}
+
+.feature-card h3 {
+    color: #365F5B;
+    margin-bottom: 15px;
+    font-size: 19px;
+}
+
+.feature-card p {
+    color: #61736E;
+    line-height: 1.7;
+}
+
+
+/* ==============================
+   FOOTER
+============================== */
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #203A3A;
+    color: #DCE8DF;
+    font-size: 14px;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .navbar > div {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar a {
+        font-size: 13px;
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 85px 15px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .login-container,
+    .signup-container,
+    .upload-container,
+    .dashboard-container {
+        margin: 20px 12px;
+        padding: 23px;
+    }
+
+    .dashboard-container h2 {
+        font-size: 27px;
+    }
+
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .resume-analytics {
+        flex-direction: column;
+    }
+
+    .resume-analytics p {
+        width: 100%;
+    }
+
+    .features {
+        padding: 60px 6%;
+    }
+
+    .features h2 {
+        font-size: 28px;
+    }
+
+    .feature-card {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .navbar h2 a {
+        font-size: 22px;
+    }
+
+    .navbar > div {
+        gap: 5px;
+    }
+
+    .navbar a {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .navbar button {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+}
