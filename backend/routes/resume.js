@@ -3,7 +3,7 @@ const multer = require("multer");
 const path = require("path");
 
 const cloudinary = require("../config/cloudinary");
-const Resume = require("../models/resume");
+const Resume = require("../models/Resume");
 const verifyToken = require("../middleware/auth");
 
 const readPdfText = require("../utils/readPdfText");
