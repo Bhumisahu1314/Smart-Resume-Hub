@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
@@ -10,12 +9,14 @@ function Login() {
     const [password, setPassword] = useState("");
     const [message, setMessage] = useState("");
 
+    const API_URL = "http://localhost:5000";
+
     const handleLogin = async (e) => {
         e.preventDefault();
 
         try {
             const response = await fetch(
-                "https://smart-resume-hub.onrender.com/api/auth/login",
+                `${API_URL}/api/auth/login`,
                 {
                     method: "POST",
                     headers: {
@@ -31,13 +32,11 @@ function Login() {
                 throw new Error(data.message);
             }
 
-            // Save login details
             localStorage.setItem("token", data.token);
             localStorage.setItem("user", JSON.stringify(data.user));
 
             setMessage("Login successful!");
 
-            // Open Dashboard
             navigate("/dashboard");
 
         } catch (error) {

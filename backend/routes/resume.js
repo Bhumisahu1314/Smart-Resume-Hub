@@ -1,11 +1,13 @@
-
 const express = require("express");
 const multer = require("multer");
 const path = require("path");
 
 const cloudinary = require("../config/cloudinary");
-const Resume = require("../models/Resume");
+const Resume = require("../models/resume");
 const verifyToken = require("../middleware/auth");
+
+const readPdfText = require("../utils/readPdfText");
+const extractSkills = require("../utils/skillExtractor");
 
 const router = express.Router();
 
@@ -62,14 +64,15 @@ router.get("/my-resumes", verifyToken, async (req, res) => {
         res.status(200).json({ resumes });
 
     } catch (error) {
-        console.log(error);
+        console.log("Fetch error:", error);
+
         res.status(500).json({
             message: "Unable to fetch resumes"
         });
     }
 });
 
-// Upload Resume
+// Upload Resume with Skill Extraction
 router.post("/upload", verifyToken, upload.single("resume"), async (req, res) => {
     try {
         if (!req.file) {
@@ -78,6 +81,13 @@ router.post("/upload", verifyToken, upload.single("resume"), async (req, res) =>
             });
         }
 
+        // Extract text from PDF
+        const pdfText = await readPdfText(req.file.buffer);
+
+        // Extract skills from resume text
+        const extractedSkills = extractSkills(pdfText);
+
+        // Upload PDF to Cloudinary
         const result = await uploadToCloudinary(req.file);
 
         const newResume = new Resume({
@@ -85,7 +95,8 @@ router.post("/upload", verifyToken, upload.single("resume"), async (req, res) =>
             originalName: req.file.originalname,
             filename: result.public_id,
             fileUrl: result.secure_url,
-            shareLink: "pending"
+            shareLink: "pending",
+            skills: extractedSkills
         });
 
         await newResume.save();
@@ -98,11 +109,13 @@ router.post("/upload", verifyToken, upload.single("resume"), async (req, res) =>
         res.status(201).json({
             message: "Resume uploaded successfully!",
             filename: result.public_id,
-            shareLink: newResume.shareLink
+            shareLink: newResume.shareLink,
+            skills: extractedSkills
         });
 
     } catch (error) {
         console.log("Upload error:", error);
+
         res.status(500).json({
             message: "Resume upload failed"
         });
@@ -127,6 +140,7 @@ router.get("/view/:id", async (req, res) => {
 
     } catch (error) {
         console.log("View error:", error);
+
         res.status(500).send("Unable to open resume");
     }
 });
@@ -149,6 +163,7 @@ router.get("/download/:id", async (req, res) => {
 
     } catch (error) {
         console.log("Download error:", error);
+
         res.status(500).send("Unable to download resume");
     }
 });
@@ -174,7 +189,9 @@ router.delete("/:id", verifyToken, async (req, res) => {
             );
         }
 
-        await Resume.deleteOne({ _id: resume._id });
+        await Resume.deleteOne({
+            _id: resume._id
+        });
 
         res.status(200).json({
             message: "Resume deleted successfully!"
@@ -182,13 +199,14 @@ router.delete("/:id", verifyToken, async (req, res) => {
 
     } catch (error) {
         console.log("Delete error:", error);
+
         res.status(500).json({
             message: "Unable to delete resume"
         });
     }
 });
 
-// Update Resume
+// Update Resume with Skill Re-Extraction
 router.put("/update/:id", verifyToken, upload.single("resume"), async (req, res) => {
     try {
         const resume = await Resume.findOne({
@@ -208,8 +226,14 @@ router.put("/update/:id", verifyToken, upload.single("resume"), async (req, res)
             });
         }
 
+        // Extract text and skills from new PDF
+        const pdfText = await readPdfText(req.file.buffer);
+        const extractedSkills = extractSkills(pdfText);
+
+        // Upload new PDF
         const result = await uploadToCloudinary(req.file);
 
+        // Delete old PDF
         if (resume.filename) {
             await cloudinary.uploader.destroy(
                 resume.filename,
@@ -220,6 +244,7 @@ router.put("/update/:id", verifyToken, upload.single("resume"), async (req, res)
         resume.originalName = req.file.originalname;
         resume.filename = result.public_id;
         resume.fileUrl = result.secure_url;
+        resume.skills = extractedSkills;
 
         resume.views = 0;
         resume.downloads = 0;
@@ -231,11 +256,13 @@ router.put("/update/:id", verifyToken, upload.single("resume"), async (req, res)
 
         res.status(200).json({
             message: "Resume updated successfully!",
-            shareLink: resume.shareLink
+            shareLink: resume.shareLink,
+            skills: extractedSkills
         });
 
     } catch (error) {
         console.log("Update error:", error);
+
         res.status(500).json({
             message: "Resume update failed"
         });

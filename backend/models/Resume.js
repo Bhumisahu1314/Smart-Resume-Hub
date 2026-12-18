@@ -26,6 +26,11 @@ const resumeSchema = new mongoose.Schema({
         type: String
     },
 
+    skills: {
+        type: [String],
+        default: []
+    },
+
     views: {
         type: Number,
         default: 0

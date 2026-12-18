@@ -1,11 +1,13 @@
 
 import './App.css'
+
 import { BrowserRouter, Routes, Route, Link, NavLink } from 'react-router-dom'
 
 import ResumeUpload from './ResumeUpload'
 import Login from './Login'
 import Signup from './Signup'
 import Dashboard from './Dashboard'
+import Jobs from './Jobs'
 
 function Home() {
     return (
@@ -50,6 +52,11 @@ function Home() {
                         <h3>🔄 Easy Updates</h3>
                         <p>Update your resume without changing its link.</p>
                     </div>
+
+                    <div className="feature-card">
+                        <h3>💼 Job Opportunities</h3>
+                        <p>Explore jobs and internships matching your skills.</p>
+                    </div>
                 </div>
             </section>
         </>
@@ -88,6 +95,8 @@ function App() {
 
                         <NavLink to="/dashboard">My Dashboard</NavLink>
 
+                        <NavLink to="/jobs">Jobs & Internships</NavLink>
+
                         <button onClick={handleLogout}>
                             Logout
                         </button>
@@ -101,6 +110,7 @@ function App() {
                     <Route path="/login" element={<Login />} />
                     <Route path="/upload" element={<ResumeUpload />} />
                     <Route path="/dashboard" element={<Dashboard />} />
+                    <Route path="/jobs" element={<Jobs />} />
                 </Routes>
 
                 <footer>

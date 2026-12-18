@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import "./ResumeUpload.css";
 
@@ -6,7 +5,10 @@ function ResumeUpload() {
     const [file, setFile] = useState(null);
     const [message, setMessage] = useState("");
     const [shareLink, setShareLink] = useState("");
+    const [skills, setSkills] = useState([]);
     const [loading, setLoading] = useState(false);
+
+    const API_URL = "http://localhost:5000";
 
     const handleUpload = async () => {
         if (!file) {
@@ -28,9 +30,10 @@ function ResumeUpload() {
             setLoading(true);
             setMessage("");
             setShareLink("");
+            setSkills([]);
 
             const response = await fetch(
-                "https://smart-resume-hub.onrender.com/api/resume/upload",
+                `${API_URL}/api/resume/upload`,
                 {
                     method: "POST",
                     headers: {
@@ -48,6 +51,7 @@ function ResumeUpload() {
 
             setMessage(data.message);
             setShareLink(data.shareLink);
+            setSkills(data.skills || []);
             setFile(null);
 
         } catch (error) {
@@ -59,6 +63,7 @@ function ResumeUpload() {
 
     return (
         <div className="upload-container">
+
             <h2>Upload Your Resume</h2>
 
             <p className="upload-description">
@@ -66,9 +71,11 @@ function ResumeUpload() {
             </p>
 
             <div className="upload-box">
+
                 <div className="upload-icon">📄</div>
 
                 <h3>Select Your Resume</h3>
+
                 <p>PDF format only (Maximum 5 MB)</p>
 
                 <input
@@ -78,6 +85,7 @@ function ResumeUpload() {
                         setFile(e.target.files[0] || null);
                         setMessage("");
                         setShareLink("");
+                        setSkills([]);
                     }}
                 />
 
@@ -99,8 +107,23 @@ function ResumeUpload() {
                     <p className="upload-message">{message}</p>
                 )}
 
+                {skills.length > 0 && (
+                    <div className="skills-section">
+                        <h3>🧠 Extracted Skills</h3>
+
+                        <div className="skills-list">
+                            {skills.map((skill, index) => (
+                                <span className="skill-tag" key={index}>
+                                    {skill}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                )}
+
                 {shareLink && (
                     <div className="share-link">
+
                         <h3>Your Resume Shareable Link</h3>
 
                         <a
@@ -120,8 +143,10 @@ function ResumeUpload() {
                         >
                             Copy Link
                         </button>
+
                     </div>
                 )}
+
             </div>
         </div>
     );

@@ -1,5 +1,8 @@
+
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+
+const API_URL = "http://localhost:5000";
 
 function Signup() {
     const navigate = useNavigate();
@@ -7,42 +10,66 @@ function Signup() {
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [otp, setOtp] = useState("");
+    const [otpSent, setOtpSent] = useState(false);
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
 
-    const handleSignup = async (e) => {
+    const handleSendOTP = async (e) => {
         e.preventDefault();
         setMessage("");
         setLoading(true);
 
         try {
-            const response = await fetch(
-                "https://smart-resume-hub.onrender.com/api/auth/register",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                        name,
-                        email,
-                        password
-                    })
-                }
-            );
+            const response = await fetch(`${API_URL}/api/auth/send-otp`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    name,
+                    email,
+                    password
+                })
+            });
 
             const data = await response.json();
 
             if (!response.ok) {
-                const errorMessage =
-                    data.message ||
-                    data.msg ||
-                    data.error ||
-                    (response.status === 409 || response.status === 400
-                        ? "Email is already registered."
-                        : "Signup failed. Please try again.");
+                setMessage(data.message || "OTP send failed.");
+                return;
+            }
 
-                setMessage(errorMessage);
+            setOtpSent(true);
+            setMessage(data.message || "OTP sent to your email.");
+        } catch (error) {
+            setMessage("Unable to connect to server.");
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleVerifyOTP = async (e) => {
+        e.preventDefault();
+        setMessage("");
+        setLoading(true);
+
+        try {
+            const response = await fetch(`${API_URL}/api/auth/verify-otp`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    email,
+                    otp
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                setMessage(data.message || "OTP verification failed.");
                 return;
             }
 
@@ -50,9 +77,8 @@ function Signup() {
             localStorage.setItem("user", JSON.stringify(data.user));
 
             navigate("/upload");
-
         } catch (error) {
-            setMessage("Unable to connect to server. Please try again.");
+            setMessage("Unable to connect to server.");
         } finally {
             setLoading(false);
         }
@@ -60,41 +86,58 @@ function Signup() {
 
     return (
         <div className="login-container">
-
             <h2>Create Your Account</h2>
 
-            <form onSubmit={handleSignup}>
+            {!otpSent ? (
+                <form onSubmit={handleSendOTP}>
+                    <input
+                        type="text"
+                        placeholder="Enter Name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        required
+                    />
 
-                <input
-                    type="text"
-                    placeholder="Enter Name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                />
+                    <input
+                        type="email"
+                        placeholder="Enter Email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        required
+                    />
 
-                <input
-                    type="email"
-                    placeholder="Enter Email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                />
+                    <input
+                        type="password"
+                        placeholder="Create Password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        minLength={6}
+                        required
+                    />
 
-                <input
-                    type="password"
-                    placeholder="Create Password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    minLength={6}
-                    required
-                />
+                    <button type="submit" disabled={loading}>
+                        {loading ? "Sending OTP..." : "Send OTP"}
+                    </button>
+                </form>
+            ) : (
+                <form onSubmit={handleVerifyOTP}>
+                    <p>OTP has been sent to your email.</p>
 
-                <button type="submit" disabled={loading}>
-                    {loading ? "Creating Account..." : "Sign Up"}
-                </button>
+                    <input
+                        type="text"
+                        placeholder="Enter 6-digit OTP"
+                        value={otp}
+                        onChange={(e) => setOtp(e.target.value)}
+                        maxLength={6}
+                        pattern="[0-9]{6}"
+                        required
+                    />
 
-            </form>
+                    <button type="submit" disabled={loading}>
+                        {loading ? "Verifying..." : "Verify OTP"}
+                    </button>
+                </form>
+            )}
 
             {message && (
                 <p style={{ color: "red", marginTop: "12px" }}>
@@ -106,7 +149,6 @@ function Signup() {
                 Already have an account?{" "}
                 <Link to="/login">Login here</Link>
             </p>
-
         </div>
     );
 }
