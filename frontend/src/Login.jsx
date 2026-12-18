@@ -9,7 +9,7 @@ function Login() {
     const [password, setPassword] = useState("");
     const [message, setMessage] = useState("");
 
-    const API_URL = "http://localhost:5000";
+    const API_URL = "https://smart-resume-hub.onrender.com";
 
     const handleLogin = async (e) => {
         e.preventDefault();

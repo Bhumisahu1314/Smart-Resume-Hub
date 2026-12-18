@@ -11,7 +11,7 @@ function Dashboard() {
     const [message, setMessage] = useState("Loading...");
     const [selectedFiles, setSelectedFiles] = useState({});
 
-    const API_URL = "http://localhost:5000";
+    const API_URL = "https://smart-resume-hub.onrender.com";
 
     useEffect(() => {
         fetchResumes();

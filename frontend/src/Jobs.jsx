@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://smart-resume-hub.onrender.com";
 
 // Normalize similar skill names
 const normalizeSkill = (skill) => {

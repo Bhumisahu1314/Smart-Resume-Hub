@@ -8,7 +8,7 @@ function ResumeUpload() {
     const [skills, setSkills] = useState([]);
     const [loading, setLoading] = useState(false);
 
-    const API_URL = "http://localhost:5000";
+    const API_URL = "https://smart-resume-hub.onrender.com";
 
     const handleUpload = async () => {
         if (!file) {

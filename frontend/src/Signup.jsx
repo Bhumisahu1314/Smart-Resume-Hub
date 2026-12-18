@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "https://smart-resume-hub.onrender.com";
 
 function Signup() {
     const navigate = useNavigate();
